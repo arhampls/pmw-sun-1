@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financer - Income</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="app-body">
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="avatar">👨‍💼</div>
+                <div class="brand">
+                    <h4>Financer</h4>
+                    <small>Strategic Finance</small>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">Dashboard</a>
+                <a href="income.html" class="nav-item active">Income</a>
+                <a href="expenses.html" class="nav-item">Expenses</a>
+                <a href="savings.html" class="nav-item">Savings</a>
+            </nav>
+            
+            <button class="btn-primary w-100 mt-auto" onclick="showTransactionModal()">+ New Transaction</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header flex-between">
+                <div>
+                    <h1>Income Overview</h1>
+                    <p>Track and analyze your incoming cash flow.</p>
+                </div>
+                <button class="btn-dark" onclick="showTransactionModal('income')">+ Add Income</button>
+            </header>
+
+            <div class="grid-2 mt-4">
+                <div class="card summary-card flex-center text-center">
+                    <p class="text-muted">Total Income</p>
+                    <h2 id="total-income-display" class="large-amount">$0.00</h2>
+                    <div class="trend positive mt-2">↗ +8.4% vs last month</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Monthly Distribution</h3>
+                    </div>
+                    <div class="chart-container-small">
+                        <canvas id="incomeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header flex-between">
+                    <h3>Recent Income</h3>
+                </div>
+                <div class="transaction-list" id="income-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal (Shared logic from app.js) -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-btn" onclick="hideTransactionModal()">&times;</span>
+            <h2 id="modal-title">Add Income</h2>
+            <form id="transaction-form">
+                <input type="hidden" id="t-type" value="income">
+                <div class="input-group">
+                    <label>Description</label>
+                    <input type="text" id="t-desc" required>
+                </div>
+                <div class="input-group">
+                    <label>Category (e.g. Salary, Freelance)</label>
+                    <input type="text" id="t-cat" required>
+                </div>
+                <div class="input-group">
+                    <label>Amount</label>
+                    <input type="number" id="t-amount" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label>Date</label>
+                    <input type="date" id="t-date" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp('income');
+        });
+    </script>
+</body>
+</html>

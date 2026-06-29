@@ -1,0 +1,4 @@
+id,user_id,date,description,category,amount,type
+5a0437e4-0960-4fb9-a32d-76dd940fafca,c4df5cce-9ce4-4a80-ac66-248ff0819a52,2026-06-28,Test Salary,Job,2500.0,income
+a735f179-8ff7-43cd-89ea-794c899eda57,c4df5cce-9ce4-4a80-ac66-248ff0819a52,2026-06-28,Groceries,Food,150.0,expense
+bcd72873-5af8-404f-9328-dee0a04b1231,default_user,2026-06-28,testintg,ghapla,90.0,income

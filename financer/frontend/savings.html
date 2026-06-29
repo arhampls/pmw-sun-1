@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financer - Savings</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="avatar">👨‍💼</div>
+                <div class="brand">
+                    <h4>Financer</h4>
+                    <small>Strategic Finance</small>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">Dashboard</a>
+                <a href="income.html" class="nav-item">Income</a>
+                <a href="expenses.html" class="nav-item">Expenses</a>
+                <a href="savings.html" class="nav-item active">Savings</a>
+            </nav>
+            
+            <button class="btn-primary w-100 mt-auto" onclick="showGoalModal()">+ Create New Goal</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header flex-between">
+                <div>
+                    <h1>Savings Goals</h1>
+                    <p>Track your progress towards what matters.</p>
+                </div>
+                <button class="btn-dark" onclick="showGoalModal()">+ Create New Goal</button>
+            </header>
+
+            <div class="grid-3 mt-4" id="goals-list">
+                <!-- Populated by JS -->
+                
+                <!-- Add Goal Card Placeholder -->
+                <div class="card goal-card add-goal-card flex-center" onclick="showGoalModal()">
+                    <div class="icon-large">+</div>
+                    <h3>Add a Goal</h3>
+                    <p class="text-muted">Set a new target and start saving.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Goal Modal -->
+    <div id="goalModal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-btn" onclick="hideGoalModal()">&times;</span>
+            <h2>New Savings Goal</h2>
+            <form id="goal-form">
+                <div class="input-group">
+                    <label>Goal Name</label>
+                    <input type="text" id="g-name" required>
+                </div>
+                <div class="input-group">
+                    <label>Target Amount</label>
+                    <input type="number" id="g-target" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label>Current Amount Saved</label>
+                    <input type="number" id="g-current" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label>Target Date</label>
+                    <input type="date" id="g-deadline" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Save Goal</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp('savings');
+        });
+    </script>
+</body>
+</html>
